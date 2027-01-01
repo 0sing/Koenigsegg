@@ -1,91 +1,97 @@
-/* Dasar */
-* { box-sizing:border-box; margin:0; padding:0; }
-body { font-family:'Segoe UI',Arial,sans-serif; line-height:1.6; }
-header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding:16px 6%; }
-.logo { font-size:1.4rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
-nav ul { display:flex; gap:20px; list-style:none; }
-nav a { text-decoration:none; }
-.banner { text-align:center; padding:90px 6%; }
-.banner h1 { font-size:clamp(2rem,8vw,4rem); text-transform:uppercase; letter-spacing:.1em; }
-.btn-mulai { display:inline-block; margin-top:24px; padding:12px 28px; border-radius:6px; text-decoration:none; font-weight:700; }
-.katalog { max-width:1100px; margin:0 auto; padding:50px 6%; }
-.katalog h2 { text-align:center; margin-bottom:24px; }
-.teks { max-width:720px; margin:0 auto 14px; }
-footer { text-align:center; padding:24px 6%; }
-dialog#popup { margin:auto; }
-#popup h3 { margin:12px 0 6px; }
+@import url('https://fonts.googleapis.com/css2?family=Saira:ital,wdth,wght@0,75..125,400..800;1,75..125,800&display=swap');
 
+/* Warna: perak, hitam karbon, kuning-lime, aksen putih (variabel --orange = warna aksen) */
+:root { --silver:#d9dbde; --carbon:#151618; --orange:#c9a227; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:112.5%; } /* besarkan angka ini jika huruf masih kecil */
+body { font-family:Saira, Arial, sans-serif; line-height:1.7; background:var(--silver); color:var(--carbon); }
 
-        /* Warna mengikuti gedung Koenigsegg */
-        :root { --gelap:#171b19; --panel:#252b28; --aksen:#d9e64a; --teks:#eef0ec; --redup:#b9bfbb; }
-        body { background:var(--gelap) !important; color:var(--teks) !important; }
-        header, footer { background:#0f1211 !important; border-color:var(--aksen) !important; }
-        header { border-bottom:3px solid var(--aksen) !important; }
-        footer { border-top:3px solid var(--aksen) !important; }
-        .logo, nav a, footer p { color:var(--teks) !important; }
-        .logo span, nav a:hover, h2, h3, .tahun { color:var(--aksen) !important; }
-        .banner { background:linear-gradient(160deg,#2f3632,#171b19) !important; }
-        .banner h1 { color:var(--teks) !important; }
-        .banner p { color:var(--redup) !important; }
-        .btn-mulai { background:var(--aksen) !important; color:var(--gelap) !important; }
-        .katalog { background:transparent !important; }
-        .teks, .teks strong, .info-produk p { color:var(--teks) !important; }
-        .kartu-produk { background:var(--panel) !important; border:1px solid #3a423e !important; border-bottom:3px solid var(--aksen) !important; }
-        #popup { background:var(--panel) !important; color:var(--teks) !important; border:2px solid var(--aksen) !important; }
-        #popup button { background:var(--aksen); color:var(--gelap); border:0; border-radius:4px; }
-    
+/* Tekstur serat karbon */
+header, .banner, footer {
+  background-color:var(--carbon);
+  background-image:repeating-linear-gradient(45deg, #ffffff0d 0 4px, transparent 4px 8px), repeating-linear-gradient(-45deg, #0006 0 4px, transparent 4px 8px);
+  color:#fff;
+}
 
-        /* Sentuhan estetik */
-        html { scroll-behavior:smooth; }
-        header { position:sticky; top:0; z-index:10; }
-        .katalog { scroll-margin-top:90px; }
-        .grid-produk { display:grid !important; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:22px; }
-        .kartu-produk { width:auto !important; border-radius:10px; overflow:hidden; transition:transform .25s; }
-        .kartu-produk:hover { transform:translateY(-5px); }
-        .kartu-produk > img { width:100%; height:170px; object-fit:cover; display:block; }
-        .info-produk { padding:14px 16px; }
-        .foto-pabrik { display:block; width:100%; max-width:720px; height:auto; margin:0 auto 20px; border-radius:10px; }
-        @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .kartu-produk { transition:none; } }
-    
+/* Header */
+header { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding:16px 6%; border-bottom:3px solid var(--orange); }
+.logo { font-size:1.8rem; font-weight:800; font-stretch:125%; text-transform:uppercase; }
+.logo span { color:var(--orange); }
+nav ul { display:flex; flex-wrap:wrap; gap:24px; list-style:none; }
+nav a { color:#fff; text-decoration:none; font-weight:700; text-transform:uppercase; }
+nav a:hover { color:var(--orange); }
 
-        #judul-spek { color:#d9e64a; text-transform:uppercase; letter-spacing:.1em; margin:18px 0 10px; }
-        #popup-spek { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:0 0 18px; }
-        #popup-spek div { background:#171b19; border-left:4px solid #d9e64a; border-radius:6px; padding:10px 12px; }
-        #popup-spek dt { font-size:.75rem; color:#b9bfbb; }
-        #popup-spek dd { margin:4px 0 0; font-size:1.15rem; font-weight:700; color:#d9e64a; }
-    
+/* Banner */
+.banner { min-height:75vh; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:60px 8%; border-bottom:10px solid var(--orange); }
+.banner h1 { font-size:clamp(3rem, 11vw, 7.5rem); line-height:0.95; font-style:italic; font-weight:800; font-stretch:125%; text-transform:uppercase; }
+.banner p { max-width:34rem; margin-top:20px; font-size:1.4rem; }
+.btn-mulai { margin-top:30px; padding:16px 44px; background:var(--orange); color:var(--carbon); font-weight:800; text-transform:uppercase; text-decoration:none; clip-path:polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); }
 
-        #popup-teks { white-space: pre-line; }
-        .kartu-produk img { cursor: pointer; }
-        #popup { width: min(92vw, 560px); max-height: 85vh; padding: 20px; border: 1px solid #555; border-radius: 10px; background: #161616; color: #eee; line-height: 1.6; }
-        #popup::backdrop { background: rgba(0,0,0,.75); }
-        #popup img { width: 100%; height: auto; border-radius: 6px; }
-        #popup button { padding: 10px 22px; cursor: pointer; }
-    
-/* Aksen putih dan bagian logo */
-header { border-bottom-color:#fff !important; }
-.banner h1 { text-shadow:0 2px 12px rgba(255,255,255,.25); }
-.katalog h2::after { content:""; display:block; width:70px; height:3px; margin:10px auto 0; background:#fff; }
-.kartu-produk h3 { color:#fff !important; }
-.kartu-produk:hover { border-color:#fff !important; }
-.grid-logo { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
-.grid-logo article { background:#252b28; border-top:3px solid #fff; border-radius:8px; padding:18px; }
-.grid-logo h3 { margin-bottom:8px; }
+/* Isi */
+.katalog { max-width:1150px; margin:auto; padding:70px 20px 20px; scroll-margin-top:120px; }
+.katalog h2 { margin-bottom:30px; padding-left:18px; border-left:12px solid var(--orange); font-size:clamp(2rem, 6vw, 3.2rem); line-height:1.1; font-weight:800; font-stretch:125%; text-transform:uppercase; }
+.teks { margin-bottom:18px; font-size:1.15rem; }
+.foto-utama { display:block; width:100%; max-height:480px; object-fit:contain; background:var(--carbon); border-bottom:6px solid var(--orange); }
 
-/* Kartu model yang lebih menarik */
-.grid-produk { grid-template-columns:repeat(auto-fill,minmax(290px,1fr)) !important; }
-.kartu-produk { display:flex; flex-direction:column; }
+/* Spesifikasi */
+dl { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap:14px; margin-top:20px; }
+dl div { padding:18px; background:var(--carbon); color:#fff; border-top:5px solid var(--orange); }
+dt { color:#b9bdc3; }
+dd { font-size:1.4rem; font-weight:800; line-height:1.3; }
+
+/* Kartu model */
+.grid-produk { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(310px, 100%), 1fr)); gap:28px; }
+.kartu-produk { overflow:hidden; background:var(--carbon); color:#fff; border-bottom:6px solid var(--orange); transition:transform .3s, box-shadow .3s; }
+.kartu-produk:hover { transform:translateY(-8px); box-shadow:0 14px 28px #0006; }
+.kartu-produk img { display:block; width:100%; aspect-ratio:16/10; object-fit:contain; background:#000; }
+.info-produk { padding:20px; }
+.info-produk h3 { font-size:1.6rem; text-transform:uppercase; }
+.tahun { color:var(--orange); font-size:1.3rem; font-weight:800; }
+
+/* Footer */
+footer { margin-top:70px; padding:45px 20px; text-align:center; border-top:6px solid var(--orange); }
+
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .kartu-produk { transition:none; } }
+
+/* Tampilan HP */
+h1, h2, h3, p, dd { overflow-wrap:break-word; }
+img { max-width:100%; }
+
+@media (max-width:600px) {
+  html { font-size:100%; }
+  header { position:static; flex-direction:column; padding:14px 12px; }
+  nav ul { justify-content:center; gap:16px; font-size:0.9rem; }
+  .banner { min-height:0; align-items:center; text-align:center; padding:48px 16px; }
+  .banner h1 { font-size:10vw; font-stretch:100%; line-height:1.05; }
+  .banner p { font-size:1.1rem; }
+  .katalog { padding:44px 16px 10px; }
+  .katalog h2 { font-size:1.7rem; font-stretch:100%; padding-left:12px; border-left-width:8px; }
+  dl { grid-template-columns:1fr; }
+  .grid-produk { grid-template-columns:1fr; }
+}
+
+/* Tambahan: popup, filter, logo, foto pabrik */
 .kartu-produk[hidden] { display:none; }
-.bingkai { position:relative; overflow:hidden; background:linear-gradient(135deg,#333b36,#0f1211); }
-.bingkai img { display:block; width:100%; height:210px; object-fit:cover; transition:transform .4s; }
-.kartu-produk:hover img { transform:scale(1.08); }
-.bingkai::after { content:""; position:absolute; inset:45% 0 0; background:linear-gradient(transparent,rgba(0,0,0,.85)); pointer-events:none; }
-.chip { position:absolute; z-index:1; top:12px; left:12px; background:#fff; color:#171b19; font-weight:700; font-size:.8rem; padding:3px 12px; border-radius:20px; }
-.daya { position:absolute; z-index:1; bottom:10px; left:14px; color:#d9e64a; font-size:1.3rem; }
-.info-produk { flex:1; display:flex; flex-direction:column; gap:8px; }
-.info-produk h3 { font-size:1.35rem; text-transform:uppercase; letter-spacing:.06em; }
-.info-produk .tahun { display:none; }
-.tombol-detail { margin-top:auto; align-self:flex-start; }
-.tombol-detail, .filter button { background:transparent; color:#fff; border:1px solid #fff; border-radius:20px; padding:7px 18px; cursor:pointer; }
-.tombol-detail:hover, .filter button[aria-pressed="true"] { background:#d9e64a; border-color:#d9e64a; color:#171b19; }
-.filter { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:28px; }
+.kartu-produk img { cursor:pointer; }
+.info-produk h3 { color:#fff; }
+.foto-pabrik { display:block; width:100%; max-width:720px; margin:0 auto 24px; border-bottom:6px solid var(--orange); }
+.filter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:28px; }
+.filter button, #popup button { font:inherit; font-weight:700; cursor:pointer; padding:8px 20px; border:2px solid var(--carbon); background:#fff; color:var(--carbon); }
+.filter button[aria-pressed="true"], #popup button { background:var(--orange); }
+.grid-logo { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); gap:18px; }
+.grid-logo article { padding:20px; background:var(--carbon); color:#fff; border-top:5px solid #fff; }
+#popup { margin:auto; width:min(92vw,600px); max-height:85vh; padding:22px; background:var(--carbon); color:#fff; border:2px solid #fff; }
+#popup::backdrop { background:#000c; }
+#popup img { display:block; width:100%; aspect-ratio:16/10; object-fit:contain; background:#000; }
+#popup h3 { margin:14px 0 8px; font-size:1.6rem; text-transform:uppercase; }
+#popup-teks { white-space:pre-line; }
+#judul-spek { margin:18px 0 0; color:var(--orange); text-transform:uppercase; }
+#popup-spek { grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr)); margin:10px 0 18px; }
+#popup-spek div { padding:12px; background:#23262a; }
+#popup-spek dt { font-size:.8rem; }
+#popup-spek dd { font-size:1.1rem; color:var(--orange); }
+
+/* Galeri logo */
+.galeri-logo { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); gap:18px; margin-bottom:24px; }
+.galeri-logo figure { padding:18px; background:var(--carbon); color:#fff; text-align:center; border-bottom:5px solid var(--orange); }
+.galeri-logo img { display:block; width:100%; height:180px; object-fit:contain; margin-bottom:12px; }
