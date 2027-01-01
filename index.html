@@ -30,7 +30,7 @@
 
     <section id="sejarah" class="katalog">
         <h2>Sejarah Koenigsegg</h2>
-        <img class="foto-pabrik" src="download_1.jpg" alt="Gedung Koenigsegg">
+        <img class="foto-pabrik" src="KOENIGSEGG.jpg" alt="Gedung Koenigsegg">
         <p class="teks">Koenigsegg merupakan produsen mobil berkinerja tinggi asal Swedia yang didirikan oleh Christian von Koenigsegg pada tahun 1994, ketika ia berusia 22 tahun. Perusahaan ini berkedudukan di Ängelholm.</p>
         <p class="teks">Model produksi pertamanya, CC8S, diperkenalkan pada tahun 2002. Sejak saat itu, Koenigsegg dikenal sebagai produsen yang mengutamakan bobot ringan, aerodinamika, dan pengembangan teknologi secara mandiri.</p>
         <p class="teks">Lambang hantu pada mobil Koenigsegg merupakan penghormatan kepada skuadron Angkatan Udara Swedia yang sebelumnya menempati hanggar pabrik tersebut.</p>
@@ -433,6 +433,44 @@ Jumlah dibuat: 70 unit</p>
             const r = popup.getBoundingClientRect();
             if (e.target === popup && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) popup.close();
         });
+    </script>
+
+    <script>
+        /* Tampilan kartu model dan filter era */
+        const grid = document.querySelector('.grid-produk');
+        const semua = [...grid.querySelectorAll('.kartu-produk')];
+        semua.forEach(k => {
+            const tahun = k.querySelector('.tahun').textContent;
+            const tenaga = k.querySelector('.detail').textContent.match(/Tenaga[^:]*: (.+)/);
+            const bingkai = document.createElement('div');
+            bingkai.className = 'bingkai';
+            bingkai.append(k.querySelector('img'));
+            bingkai.insertAdjacentHTML('beforeend', '<span class="chip">' + tahun + '</span>');
+            if (tenaga) bingkai.insertAdjacentHTML('beforeend', '<strong class="daya">' + tenaga[1] + '</strong>');
+            k.prepend(bingkai);
+            const tombol = document.createElement('button');
+            tombol.className = 'tombol-detail';
+            tombol.textContent = 'Lihat detail →';
+            tombol.onclick = () => bingkai.querySelector('img').click();
+            k.querySelector('.info-produk').append(tombol);
+        });
+        const filter = document.createElement('div');
+        filter.className = 'filter';
+        [['Semua', 0, 9999], ['Era Awal (1996–2009)', 0, 2009], ['Era Agera (2010–2017)', 2010, 2017], ['Era Modern (2018+)', 2018, 9999]]
+            .forEach(([nama, awal, akhir], i) => {
+                const b = document.createElement('button');
+                b.textContent = nama;
+                b.setAttribute('aria-pressed', i === 0);
+                b.onclick = () => {
+                    filter.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+                    semua.forEach(k => {
+                        const t = Number(k.querySelector('.tahun').textContent);
+                        k.hidden = t < awal || t > akhir;
+                    });
+                };
+                filter.append(b);
+            });
+        grid.before(filter);
     </script>
 
 </body>
