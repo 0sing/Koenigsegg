@@ -1,0 +1,73 @@
+/* Dasar */
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'Segoe UI',Arial,sans-serif; line-height:1.6; }
+header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding:16px 6%; }
+.logo { font-size:1.4rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
+nav ul { display:flex; gap:20px; list-style:none; }
+nav a { text-decoration:none; }
+.banner { text-align:center; padding:90px 6%; }
+.banner h1 { font-size:clamp(2rem,8vw,4rem); text-transform:uppercase; letter-spacing:.1em; }
+.btn-mulai { display:inline-block; margin-top:24px; padding:12px 28px; border-radius:6px; text-decoration:none; font-weight:700; }
+.katalog { max-width:1100px; margin:0 auto; padding:50px 6%; }
+.katalog h2 { text-align:center; margin-bottom:24px; }
+.teks { max-width:720px; margin:0 auto 14px; }
+footer { text-align:center; padding:24px 6%; }
+dialog#popup { margin:auto; }
+#popup h3 { margin:12px 0 6px; }
+
+
+        /* Warna mengikuti gedung Koenigsegg */
+        :root { --gelap:#171b19; --panel:#252b28; --aksen:#d9e64a; --teks:#eef0ec; --redup:#b9bfbb; }
+        body { background:var(--gelap) !important; color:var(--teks) !important; }
+        header, footer { background:#0f1211 !important; border-color:var(--aksen) !important; }
+        header { border-bottom:3px solid var(--aksen) !important; }
+        footer { border-top:3px solid var(--aksen) !important; }
+        .logo, nav a, footer p { color:var(--teks) !important; }
+        .logo span, nav a:hover, h2, h3, .tahun { color:var(--aksen) !important; }
+        .banner { background:linear-gradient(160deg,#2f3632,#171b19) !important; }
+        .banner h1 { color:var(--teks) !important; }
+        .banner p { color:var(--redup) !important; }
+        .btn-mulai { background:var(--aksen) !important; color:var(--gelap) !important; }
+        .katalog { background:transparent !important; }
+        .teks, .teks strong, .info-produk p { color:var(--teks) !important; }
+        .kartu-produk { background:var(--panel) !important; border:1px solid #3a423e !important; border-bottom:3px solid var(--aksen) !important; }
+        #popup { background:var(--panel) !important; color:var(--teks) !important; border:2px solid var(--aksen) !important; }
+        #popup button { background:var(--aksen); color:var(--gelap); border:0; border-radius:4px; }
+    
+
+        /* Sentuhan estetik */
+        html { scroll-behavior:smooth; }
+        header { position:sticky; top:0; z-index:10; }
+        .katalog { scroll-margin-top:90px; }
+        .grid-produk { display:grid !important; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:22px; }
+        .kartu-produk { width:auto !important; border-radius:10px; overflow:hidden; transition:transform .25s; }
+        .kartu-produk:hover { transform:translateY(-5px); }
+        .kartu-produk > img { width:100%; height:170px; object-fit:cover; display:block; }
+        .info-produk { padding:14px 16px; }
+        .foto-pabrik { display:block; width:100%; max-width:720px; height:auto; margin:0 auto 20px; border-radius:10px; }
+        @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .kartu-produk { transition:none; } }
+    
+
+        #judul-spek { color:#d9e64a; text-transform:uppercase; letter-spacing:.1em; margin:18px 0 10px; }
+        #popup-spek { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:0 0 18px; }
+        #popup-spek div { background:#171b19; border-left:4px solid #d9e64a; border-radius:6px; padding:10px 12px; }
+        #popup-spek dt { font-size:.75rem; color:#b9bfbb; }
+        #popup-spek dd { margin:4px 0 0; font-size:1.15rem; font-weight:700; color:#d9e64a; }
+    
+
+        #popup-teks { white-space: pre-line; }
+        .kartu-produk img { cursor: pointer; }
+        #popup { width: min(92vw, 560px); max-height: 85vh; padding: 20px; border: 1px solid #555; border-radius: 10px; background: #161616; color: #eee; line-height: 1.6; }
+        #popup::backdrop { background: rgba(0,0,0,.75); }
+        #popup img { width: 100%; height: auto; border-radius: 6px; }
+        #popup button { padding: 10px 22px; cursor: pointer; }
+    
+/* Aksen putih dan bagian logo */
+header { border-bottom-color:#fff !important; }
+.banner h1 { text-shadow:0 2px 12px rgba(255,255,255,.25); }
+.katalog h2::after { content:""; display:block; width:70px; height:3px; margin:10px auto 0; background:#fff; }
+.kartu-produk h3 { color:#fff !important; }
+.kartu-produk:hover { border-color:#fff !important; }
+.grid-logo { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
+.grid-logo article { background:#252b28; border-top:3px solid #fff; border-radius:8px; padding:18px; }
+.grid-logo h3 { margin-bottom:8px; }
